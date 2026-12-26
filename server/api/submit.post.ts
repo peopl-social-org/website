@@ -1,9 +1,9 @@
-import { createError, readBody } from "h3";
+import { createError, defineHandler, readBody } from "nuxt/server";
 import * as v from "valibot";
 import { waitlistSchema, type WaitlistResponse } from "#shared/utils/waitlist";
 import { addToSendPulseList, getSendPulseConfig, isOnSendPulseList } from "../utils/sendpulse";
 
-export default defineEventHandler(async (event): Promise<WaitlistResponse> => {
+export default defineHandler(async (event): Promise<WaitlistResponse> => {
   // Never trust the client check: validate again with the same schema.
   const parsed = v.safeParse(waitlistSchema, await readBody(event).catch(() => undefined));
   if (!parsed.success) {

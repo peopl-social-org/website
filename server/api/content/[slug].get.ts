@@ -1,11 +1,11 @@
-import { createError, getRouterParam } from "h3";
+import { createError, defineHandler, getRouterParam } from "nuxt/server";
 
 import { content } from "../../utils/content";
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const slug = getRouterParam(event, "slug");
 
-  if (!slug) {
+  if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
     throw createError({
       statusCode: 404,
       statusMessage: "Content page not found",

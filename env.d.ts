@@ -3,3 +3,8 @@ declare module "*.vue" {
   const component: DefineComponent<{}, {}, unknown>;
   export default component;
 }
+
+declare module "text:*" {
+  const content: string;
+  export default content;
+}

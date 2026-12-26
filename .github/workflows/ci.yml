@@ -17,13 +17,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@v1.20.0
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version: "24"
           cache: true
 
       - name: Install dependencies
         run: vp install --frozen-lockfile
+
+      - name: Generate Nuxt types
+        run: vp exec nuxt prepare
 
       - name: Check code quality
         run: vp check

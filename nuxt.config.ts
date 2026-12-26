@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { content } from "./server/utils/content.ts";
+import { defineNuxtConfig } from "nuxt/config";
 
 const description =
   "peopl. is a private space for the friends you actually have. Share the small stuff, make plans, and talk without an audience. Join the early list.";
@@ -7,17 +7,23 @@ const description =
 export default defineNuxtConfig({
   compatibilityDate: "2026-09-30",
   devtools: { enabled: false },
-  modules: ["@comark/nuxt", "@nuxt/fonts", "reka-ui/nuxt", "motion-v/nuxt"],
+  modules: ["@comark/vue/nuxt", "@nuxt/fonts", "reka-ui/nuxt", "motion-v/nuxt"],
   css: ["~/assets/css/main.css"],
-  future: {
-    compatibilityVersion: 5,
+  csp: {
+    directives: {
+      "form-action": ["'self'"],
+      "img-src": ["'self'"],
+      "font-src": ["'self'"],
+      "connect-src": ["'self'"],
+    },
   },
-  hooks: {
-    "prerender:routes": async (ctx) => {
-      const pages = await content.list();
-      for (const page of pages) {
-        ctx.routes.add(page.path);
-      }
+  experimental: {
+    buildCache: true,
+  },
+  nitro: {
+    preset: "cloudflare-module",
+    prerender: {
+      routes: ["/", "/about", "/privacy", "/terms"],
     },
   },
   vite: {

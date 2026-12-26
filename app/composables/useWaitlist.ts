@@ -40,7 +40,8 @@ export function useWaitlist() {
       status.value = response.status;
     } catch (error) {
       // The server runs the same schema, so a 422 still means the email itself is wrong.
-      const code = (error as { statusCode?: number }).statusCode;
+      const err = error as { statusCode?: number; status?: number };
+      const code = err.statusCode ?? err.status;
       status.value = code === 422 ? "invalid" : "error";
     }
   }
